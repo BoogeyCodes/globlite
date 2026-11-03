@@ -137,15 +137,35 @@ export function compile(pattern: string, options: GlobOptions = {}): CompiledGlo
   return { regex, test: (path: string) => regex.test(path) }
 }
 
-/** Whether `path` matches `pattern` (or any pattern, if an array is given). */
-export function isMatch(path: string, pattern: string | string[], options: GlobOptions = {}): boolean {
-  const patterns = Array.isArray(pattern) ? pattern : [pattern]
-  return patterns.some((p) => compile(p, options).test(path))
+function splitPatterns(patterns: readonly string[]): { positive: string[]; negative: string[] } {
+  const positive: string[] = []
+  const negative: string[] = []
+  for (const p of patterns) {
+    if (p.startsWith('!')) negative.push(p.slice(1))
+    else positive.push(p)
+  }
+  return { positive, negative }
 }
 
-/** Keep the paths that match the pattern(s). */
+/**
+ * Whether `path` matches `pattern` (or any pattern, if an array is given).
+ *
+ * A pattern beginning with `!` is a negation: a path that matches any negation is excluded,
+ * even if it also matches a positive pattern. With only negations, everything not excluded matches.
+ */
+export function isMatch(path: string, pattern: string | string[], options: GlobOptions = {}): boolean {
+  const { positive, negative } = splitPatterns(Array.isArray(pattern) ? pattern : [pattern])
+  if (negative.some((p) => compile(p, options).test(path))) return false
+  return positive.length === 0 || positive.some((p) => compile(p, options).test(path))
+}
+
+/** Keep the paths that match the pattern(s), honouring `!` negations. */
 export function filter(paths: readonly string[], pattern: string | string[], options: GlobOptions = {}): string[] {
-  const patterns = Array.isArray(pattern) ? pattern : [pattern]
-  const compiled = patterns.map((p) => compile(p, options))
-  return paths.filter((path) => compiled.some((c) => c.test(path)))
+  const { positive, negative } = splitPatterns(Array.isArray(pattern) ? pattern : [pattern])
+  const pos = positive.map((p) => compile(p, options))
+  const neg = negative.map((p) => compile(p, options))
+  return paths.filter((path) => {
+    if (neg.some((c) => c.test(path))) return false
+    return pos.length === 0 || pos.some((c) => c.test(path))
+  })
 }

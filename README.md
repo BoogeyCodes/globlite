@@ -15,6 +15,7 @@ import { isMatch, filter } from 'globlite'
 isMatch('src/app.ts', 'src/**/*.ts')        // true
 isMatch('src/app.test.ts', 'src/**/*.test.ts') // true
 filter(files, '**/*.{js,ts}')               // keep the JS and TS files
+filter(files, ['**/*.ts', '!**/*.test.ts']) // TS files, excluding tests (! = negate)
 ```
 
 ## Why

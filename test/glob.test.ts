@@ -77,3 +77,19 @@ describe('compile', () => {
     expect(matcher.regex).toBeInstanceOf(RegExp)
   })
 })
+
+describe('negation patterns', () => {
+  it('excludes paths matching a ! pattern', () => {
+    const files = ['a.js', 'b.ts', 'c.test.ts', 'd.ts']
+    expect(filter(files, ['**/*.ts', '!**/*.test.ts'])).toEqual(['b.ts', 'd.ts'])
+  })
+
+  it('with only a negation, keeps everything not excluded', () => {
+    expect(filter(['keep.js', 'skip.ts'], '!*.ts')).toEqual(['keep.js'])
+  })
+
+  it('isMatch honours negation', () => {
+    expect(isMatch('c.test.ts', ['**/*.ts', '!**/*.test.ts'])).toBe(false)
+    expect(isMatch('b.ts', ['**/*.ts', '!**/*.test.ts'])).toBe(true)
+  })
+})
