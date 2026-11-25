@@ -1,6 +1,6 @@
 {
   "name": "globlite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A tiny, zero-dependency glob matcher for TypeScript: *, **, ?, character classes and brace expansion, compiled to RegExp.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -13,30 +13,50 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "build": "tsup",
+    "dev": "vite",
+    "build:web": "vite build",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "typecheck:web": "tsc --noEmit -p web/tsconfig.json",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["glob", "globbing", "wildcard", "pattern-matching", "minimatch", "typescript", "zero-dependency"],
+  "keywords": [
+    "glob",
+    "globbing",
+    "wildcard",
+    "pattern-matching",
+    "minimatch",
+    "typescript",
+    "zero-dependency"
+  ],
   "author": "Abdul Raheem",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/BoogeyCodes/globlite.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoogeyCodes/globlite.git"
+  },
   "homepage": "https://github.com/BoogeyCodes/globlite#readme",
-  "bugs": { "url": "https://github.com/BoogeyCodes/globlite/issues" },
+  "bugs": {
+    "url": "https://github.com/BoogeyCodes/globlite/issues"
+  },
   "devDependencies": {
     "@vitest/coverage-v8": "^2.1.8",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
+    "vite": "5.4.11",
     "vitest": "^2.1.8"
   }
 }
