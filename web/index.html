@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>globlite playground</title>
+    <meta
+      name="description"
+      content="An interactive playground for the globlite glob matcher: type a pattern, watch paths match live, and see the compiled RegExp and brace expansion."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">{ }</span>
+          <div>
+            <h1>globlite <span class="accent">playground</span></h1>
+            <p class="tagline">Type a glob, see which paths match &mdash; and the RegExp it compiles to.</p>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/BoogeyCodes/globlite" rel="noopener">View on GitHub</a>
+      </header>
+
+      <section class="panel controls" aria-label="Pattern and options">
+        <label class="field">
+          <span class="field-label">Pattern(s) <small>one per line or comma-separated &middot; <code>!</code> negates</small></span>
+          <textarea
+            id="pattern"
+            class="mono"
+            rows="2"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            placeholder="src/**/*.{ts,tsx}"
+          ></textarea>
+        </label>
+        <div class="options">
+          <label class="toggle">
+            <input type="checkbox" id="opt-nocase" />
+            <span>case-insensitive <code>nocase</code></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-dot" />
+            <span>match dotfiles <code>dot</code></span>
+          </label>
+          <span id="summary" class="summary" role="status" aria-live="polite">0 of 0 paths match</span>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="panel" aria-label="Paths">
+          <div class="panel-head">
+            <h2>Paths</h2>
+            <span class="hint">one path per line &mdash; edit freely</span>
+          </div>
+          <textarea
+            id="paths"
+            class="mono paths-input"
+            rows="6"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+          ></textarea>
+          <ul id="results" class="results" aria-label="Match results"></ul>
+        </section>
+
+        <section class="panel" aria-label="Compiled output">
+          <div class="panel-head">
+            <h2>Compiled</h2>
+            <span class="hint">what each pattern becomes</span>
+          </div>
+          <div id="compiled" class="compiled"></div>
+        </section>
+      </div>
+
+      <footer class="foot">
+        globlite &mdash; a tiny, zero-dependency glob matcher compiled to RegExp.
+        <a href="https://github.com/BoogeyCodes/globlite" rel="noopener">BoogeyCodes/globlite</a>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
