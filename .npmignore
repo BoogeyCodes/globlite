@@ -1,8 +1,13 @@
 src/
 test/
+web/
+docs/
+dist-web/
 .github/
 coverage/
 tsconfig.json
 tsup.config.ts
 vitest.config.ts
+vite.config.ts
+Dockerfile
 *.log
